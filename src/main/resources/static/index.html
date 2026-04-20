@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Traffic Management Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-shell">
+        <header class="app-header">
+            <div class="header-title">
+                <h1>🚦 Smart Traffic Control System</h1>
+                <p class="subtitle">Real-time Intelligent Traffic Management Simulator</p>
+            </div>
+            <div class="header-controls">
+                <button id="startBtn" class="btn btn-start">▶ Start</button>
+                <button id="pauseBtn" class="btn btn-pause">⏸ Pause</button>
+                <button id="resetBtn" class="btn btn-reset">↻ Reset</button>
+            </div>
+            <div class="speed-control">
+                <label for="speedSlider">Simulation Speed</label>
+                <input id="speedSlider" type="range" min="0.5" max="2.5" value="1" step="0.1">
+                <span id="speedValue">1.0x</span>
+            </div>
+        </header>
+
+        <main class="content-grid">
+            <section class="sim-section">
+                <div class="intersection-title">
+                    <h2>4-Way Intersection Simulation</h2>
+                    <span class="status-indicator" id="simStatus">⚫ Ready</span>
+                </div>
+                <div class="intersection-board" id="intersectionBoard">
+                    <!-- Road Networks -->
+                    <div class="road road-vertical"></div>
+                    <div class="road road-horizontal"></div>
+
+                    <!-- Lane Guides -->
+                    <div class="lane-guide lane-n1"></div>
+                    <div class="lane-guide lane-n2"></div>
+                    <div class="lane-guide lane-s1"></div>
+                    <div class="lane-guide lane-s2"></div>
+                    <div class="lane-guide lane-e1"></div>
+                    <div class="lane-guide lane-e2"></div>
+                    <div class="lane-guide lane-w1"></div>
+                    <div class="lane-guide lane-w2"></div>
+
+                    <div class="junction"></div>
+
+                    <!-- Traffic Signals with Enhanced Design -->
+                    <div class="signal signal-north" data-direction="NORTH">
+                        <div class="signal-post"></div>
+                        <div class="signal-box">
+                            <span class="light red"></span>
+                            <span class="light yellow"></span>
+                            <span class="light green"></span>
+                        </div>
+                    </div>
+                    <div class="signal signal-south" data-direction="SOUTH">
+                        <div class="signal-post"></div>
+                        <div class="signal-box">
+                            <span class="light red"></span>
+                            <span class="light yellow"></span>
+                            <span class="light green"></span>
+                        </div>
+                    </div>
+                    <div class="signal signal-east" data-direction="EAST">
+                        <div class="signal-post"></div>
+                        <div class="signal-box">
+                            <span class="light red"></span>
+                            <span class="light yellow"></span>
+                            <span class="light green"></span>
+                        </div>
+                    </div>
+                    <div class="signal signal-west" data-direction="WEST">
+                        <div class="signal-post"></div>
+                        <div class="signal-box">
+                            <span class="light red"></span>
+                            <span class="light yellow"></span>
+                            <span class="light green"></span>
+                        </div>
+                    </div>
+
+                    <!-- Vehicle Layer with Realistic Animation -->
+                    <div id="vehicleLayer" class="vehicle-layer"></div>
+                </div>
+            </section>
+
+            <aside class="control-panel">
+                <h2>🎮 Control Panel</h2>
+
+                <div class="control-group">
+                    <label for="vehicleType">Vehicle Type</label>
+                    <select id="vehicleType">
+                        <option value="CAR">🚗 Car</option>
+                        <option value="BUS">🚌 Bus</option>
+                        <option value="AMBULANCE">🚑 Ambulance</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="vehicleDirection">Lane Direction</label>
+                    <select id="vehicleDirection">
+                        <option value="ALL">⬆️⬇️⬅️➡️ All Lanes</option>
+                        <option value="NORTH">⬆️ North</option>
+                        <option value="SOUTH">⬇️ South</option>
+                        <option value="EAST">➡️ East</option>
+                        <option value="WEST">⬅️ West</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="vehicleCount">Vehicle Count (1-20)</label>
+                    <input id="vehicleCount" type="number" min="1" max="20" value="4">
+                </div>
+
+                <button id="addVehicleBtn" class="btn btn-add">➕ Add Vehicle(s)</button>
+
+                <div class="control-group">
+                    <label for="densitySlider">Traffic Density</label>
+                    <input id="densitySlider" type="range" min="0" max="100" value="50">
+                    <span id="densityValue">50%</span>
+                </div>
+
+                <div class="toggle-row">
+                    <span>🤖 Smart Mode</span>
+                    <label class="switch">
+                        <input id="smartModeToggle" type="checkbox">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="divider"></div>
+
+                <h3>Presets</h3>
+                <div class="preset-buttons">
+                    <button class="btn btn-preset" id="presetLightBtn">Light Traffic</button>
+                    <button class="btn btn-preset" id="presetMediumBtn">Medium Traffic</button>
+                    <button class="btn btn-preset" id="presetHeavyBtn">Heavy Traffic</button>
+                </div>
+            </aside>
+
+            <section class="status-panel">
+                <h2>📊 Status Panel</h2>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Total Vehicles</div>
+                        <div class="metric-value" id="totalVehicles">0</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Simulation Time</div>
+                        <div class="metric-value" id="simTime">00:00</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Avg. Wait Time</div>
+                        <div class="metric-value" id="avgWait">0s</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Green Signal</div>
+                        <div class="metric-value" id="greenAxis">N-S</div>
+                    </div>
+                </div>
+
+                <h3>Lane Statistics</h3>
+                <div class="lane-stats">
+                    <div class="lane-stat-item">
+                        <span class="direction-icon">⬆️</span>
+                        <div class="stat-content">
+                            <div class="stat-label">North</div>
+                            <div class="stat-count" id="countNorth">0</div>
+                        </div>
+                    </div>
+                    <div class="lane-stat-item">
+                        <span class="direction-icon">⬇️</span>
+                        <div class="stat-content">
+                            <div class="stat-label">South</div>
+                            <div class="stat-count" id="countSouth">0</div>
+                        </div>
+                    </div>
+                    <div class="lane-stat-item">
+                        <span class="direction-icon">➡️</span>
+                        <div class="stat-content">
+                            <div class="stat-label">East</div>
+                            <div class="stat-count" id="countEast">0</div>
+                        </div>
+                    </div>
+                    <div class="lane-stat-item">
+                        <span class="direction-icon">⬅️</span>
+                        <div class="stat-content">
+                            <div class="stat-label">West</div>
+                            <div class="stat-count" id="countWest">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Event Log</h3>
+                <div id="logBox" class="log-box"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
